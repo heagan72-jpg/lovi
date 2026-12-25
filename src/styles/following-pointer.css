@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Aceternity UI Following Pointer Styles
+   ========================================================================== */
+
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.rounded-full {
+  border-radius: 999px;
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+
+.-translate-x-\[12px\] {
+  transform: translateX(-12px);
+}
+
+.-translate-y-\[10px\] {
+  transform: translateY(-10px);
+}
+
+.-rotate-\[70deg\] {
+  transform: rotate(-70deg);
+}
+
+.-translate-x-\[12px\].-translate-y-\[10px\].-rotate-\[70deg\] {
+  transform: translate(-12px, -10px) rotate(-70deg);
+}
+
+.min-w-max {
+  min-width: max-content;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+/* Following Pointer Demo Card Utilities */
+.w-80 {
+  width: 20rem;
+}
+
+.space-x-2 > :not([hidden]) ~ :not([hidden]) {
+  margin-left: 0.5rem;
+}
+
+.text-zinc-700 {
+  color: #3f3f46;
+}
+
+.text-zinc-500 {
+  color: #71717a;
+}
+
+.border-zinc-100 {
+  border-color: #f4f4f5;
+}
+
+.aspect-\[16\/10\] {
+  aspect-ratio: 16 / 10;
+}
+
+/* Live Pen Indicator for Draw Together */
+.draw-together-pen-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.2s ease;
+}

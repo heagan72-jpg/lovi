@@ -1,0 +1,59 @@
+/* Hallmark brand tokens for the app shell and Home. Colours alias the theme variables in variables.css,
+ * so every colour theme (default, midnight, cedar, forest, rose) keeps working; the accent is Lovi's terracotta. */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --z-sticky-nav: 300; --z-dropdown: 350; --z-bottom-nav: 1000;
+
+  --color-paper: var(--bg-main); --color-paper-2: var(--bg-card-subtle); --color-paper-3: var(--bg-muted);
+  --color-surface: var(--bg-card);
+  --color-ink: var(--text-main); --color-ink-2: var(--text-muted); --color-muted: var(--text-light);
+  --color-rule: var(--border-subtle);
+  --color-accent: #B24B3A;          /* terracotta, 5.0:1 on the ivory paper */
+  --color-accent-ink: #FFF8F5;      /* text on an accent fill, 5.0:1 */
+  --color-accent-soft: #FBF0EC;     /* active nav wash, accent text on it 4.7:1 */
+  --color-focus: #B24B3A;
+  --color-online: #2F7D57;
+  --color-waiting: #A2670F;
+  --color-danger: #B3261E;
+  --color-danger-soft: #FBECEA;
+  --color-on-dark: #FBF8F4;         /* text and icons over photos and the dark memory card */
+  --color-moon: #F6E294;
+  --color-flip-ink: #F6F3EC; --color-flip-top: #18202F; --color-flip-bottom: #202B3F;   /* the split-flap countdown digits */
+
+  /* Photobooth room materials (same in every theme: it is a physical booth) */
+  --booth-cabinet: #1E1A18; --booth-cabinet-2: #2A2421; --booth-panel: #120F0E;
+  --booth-velvet: #7E2028; --booth-velvet-dark: #4E1218; --booth-velvet-light: #A2333B;
+  --booth-brass: #C9A45C; --booth-lamp: #FFD58A; --booth-ink: #F4EFE8; --booth-ink-2: #B5ABA2;
+  --booth-live: #6FCF9B; --booth-wait: #E8B04B;
+  --booth-black: #070606; --booth-pane-bg: #0D0B0B; --booth-stop: #4A4440;
+  --booth-lens-1: #0A0909; --booth-lens-2: #2C2A29; --booth-lens-3: #121010; --booth-lens-4: #3A3735; --booth-lens-5: #171514;
+
+  /* One colour per place, used in the menu and on Home so you can find things by colour */
+  --sec-dashboard: #B24B3A; --sec-world: #94591B; --sec-games: #3E7350; --sec-photobooth: #97303B; --sec-memories: #35638C; --sec-letters: #7D4A73; --sec-settings: #5F5A54;
+  --scene-ink: #2A2320; --scene-skin: #F2CDB0; --scene-moon: #F6E294;
+  --scene-wall: #E9D5C3; --scene-wood: #8A5636; --scene-wood-dark: #5E3821; --scene-day: #BFDDE6; --scene-night: #232D46; --scene-city: #151C2E;
+  --scene-sun: #EFB23F; --scene-hill: #6F9160; --scene-hill-2: #9DB58A; --scene-leaf: #41683F; --scene-pot: #B24B3A;
+
+  /* Record player materials (same in every theme) */
+  --deck-wood: #8A5636; --deck-wood-light: #A56C46; --deck-wood-dark: #5E3821; --deck-grain: #6F432A40;
+  --deck-metal: #CFC8BE; --deck-metal-dark: #8C857B; --deck-vinyl: #1B1817; --deck-groove: #2B2725; --deck-shine: #FFFFFF26;
+
+  --font-body: var(--font-main);
+  --radius-control: 10px; --radius-panel: var(--radius-lg); --radius-pill: 999px;
+}
+
+/* The one dark theme: the light terracotta reads on navy (5.3:1) */
+[data-theme='midnight'] {
+  --color-accent: #E07A5F;
+  --sec-dashboard: #E07A5F; --sec-world: #DDA45E; --sec-games: #86C29B; --sec-photobooth: #E98791; --sec-memories: #8DBAE3; --sec-letters: #D09CC4; --sec-settings: #BDB6AD;
+  --color-accent-ink: #1D2430;
+  --color-accent-soft: #3A3140;
+  --color-focus: #E07A5F;
+  --color-online: #6FCF9B;
+  --color-waiting: #E8B04B;
+  --color-danger: #F2877E;
+  --color-danger-soft: #3A2A30;
+}

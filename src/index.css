@@ -1,0 +1,109 @@
+/* Global baseline reset for Lovi */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  text-align: left;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Smooth Premium Range Slider */
+.smooth-volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background-color: #E2E8F0;
+  vertical-align: middle;
+  touch-action: none;
+}
+
+.smooth-volume-slider:focus {
+  outline: none;
+}
+
+.smooth-volume-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+}
+
+.smooth-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #D97706;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: grab;
+  margin-top: -4px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
+}
+
+.smooth-volume-slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.24);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.5);
+  background: #B45309;
+}
+
+.smooth-volume-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+}
+
+.smooth-volume-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #D97706;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: grab;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.smooth-volume-slider:active::-moz-range-thumb {
+  cursor: grabbing;
+  transform: scale(1.24);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.5);
+  background: #B45309;
+}
+
+@keyframes countdownPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.62);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+

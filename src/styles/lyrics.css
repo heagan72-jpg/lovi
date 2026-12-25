@@ -1,0 +1,111 @@
+/* The music video and the lyrics over it. Always dark, in every theme, because the picture behind it is. */
+.lyrics {
+  --color-ink: var(--color-on-dark); --color-ink-2: color-mix(in oklab, var(--color-on-dark) 82%, transparent);
+  --color-paper-2: color-mix(in oklab, var(--color-on-dark) 14%, transparent); --color-paper-3: color-mix(in oklab, var(--color-on-dark) 24%, transparent);
+  --color-accent: var(--v-light); --color-accent-ink: var(--deck-vinyl); --color-focus: var(--v-light);
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  overflow: hidden; background: var(--scene-night); color: var(--color-ink);
+}
+.lyrics[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.lyrics-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lyrics-head, .lyrics-lines, .lyrics-foot { position: relative; width: 100%; max-width: 860px; margin-inline: auto; box-sizing: border-box; }
+.lyrics-head { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-md); }
+.lyrics-song { flex: 1; min-width: 0; }
+.lyrics-title, .lyrics-artist { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lyrics-title { font-weight: 700; }
+.lyrics-artist { font-size: var(--text-sm); color: var(--color-ink-2); }
+
+.lyrics-lines { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; align-self: start; height: 100%; padding: var(--space-lg) var(--space-md) 40dvh; mask-image: linear-gradient(transparent, #000 9%, #000 76%, transparent); }
+.lyrics-lines::-webkit-scrollbar { display: none; }
+.lyric-line {
+  display: block; width: 100%; padding: var(--space-xs) 0; border: 0; background: none; text-align: left; cursor: pointer;
+  font-family: var(--font-serif); font-size: clamp(1.5rem, 1.1rem + 2vw, 2.4rem); font-weight: 600; line-height: 1.25; color: var(--color-on-dark);
+  opacity: 0.55; transform: scale(0.94); transform-origin: 0 50%; overflow-wrap: anywhere;
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.lyric-line:hover { opacity: 0.85; }
+.lyric-line:active { opacity: 1; }
+.lyric-line.is-past { opacity: 0.4; }
+.lyric-line.is-active { opacity: 1; transform: none; }
+.lyric-line:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; border-radius: var(--radius-control); opacity: 1; }
+.lyric-word { white-space: pre-wrap; }
+.is-active .lyric-word {
+  --edge: calc(var(--sung, 0) * 112%);
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(90deg, var(--color-on-dark) calc(var(--edge) - 12%), color-mix(in oklab, var(--color-on-dark) 50%, transparent) var(--edge));
+}
+/* Music without words: three lamps light up one by one */
+.lyric-line.is-gap { display: flex; gap: var(--space-sm); padding: var(--space-md) 0; }
+.is-gap .lyric-word { width: 12px; height: 12px; border-radius: 50%; background: var(--color-on-dark); opacity: calc(0.35 + 0.65 * var(--sung, 0)); }
+.is-gap.is-active .lyric-word { background: var(--booth-lamp); transform: scale(calc(0.8 + 0.5 * var(--sung, 0))); }
+
+.lyrics-plain { white-space: pre-line; line-height: 1.7; font-family: var(--font-body); font-size: var(--text-md); }
+
+/* The video: buttons fade out while you watch */
+.lyrics-foot { grid-row: 3; }
+.lyrics-head, .lyrics-foot { z-index: 2; transition: opacity var(--dur-long) var(--ease-out); }
+.lyrics.is-idle { cursor: none; }
+.lyrics.is-idle :is(.lyrics-head, .lyrics-foot):not(:focus-within) { opacity: 0; }
+.lyrics::after { content: ''; position: absolute; inset: auto 0 0; height: 240px; pointer-events: none; background: linear-gradient(transparent, var(--v-deep)); opacity: 0.85; transition: opacity var(--dur-long) var(--ease-out); }
+.lyrics.is-idle::after { opacity: 0; }
+.lyrics.is-reading .lyrics-scene { opacity: 0.5; }
+.video-stage { position: absolute; inset: 0; overflow: hidden; }
+/* Keeps the lettering readable over any picture */
+.lyrics::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 50dvh; pointer-events: none; background: linear-gradient(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.13) 55%, transparent); }
+.video-stage, .lyrics-lines { z-index: 1; }
+.video-card { position: absolute; inset: 22dvh var(--space-lg) auto; text-align: center; color: var(--color-on-dark); text-shadow: 0 1px 18px var(--v-deep); }
+.video-card p { margin: 0; }
+.video-card-title { font-family: var(--face); font-weight: var(--face-weight); font-style: var(--face-style); font-size: clamp(2.2rem, 9vw, 4.6rem); line-height: 1.05; text-wrap: balance; }
+.video-card .video-card-note { margin-top: var(--space-lg); }
+.video-card.is-plain { inset: 76px var(--space-lg) 230px; z-index: 1; overflow-y: auto; }
+
+/* Lettering: one typeface for the whole song, see videoType.js. On every frame the player sets --in for each word, which
+   runs from 0 to 1 as it arrives, and --lift, which rises and falls while it is sung */
+.video-text {
+  position: absolute; inset: 13dvh var(--space-lg) auto; max-width: 1100px; margin: 0 auto; color: var(--color-on-dark);
+  font-family: var(--face); font-weight: var(--face-weight); font-style: var(--face-style); font-synthesis: none; line-height: 1.16;
+  font-size: min(calc(var(--fit) * clamp(2.4rem, 10.4vw, 5.8rem)), calc((100vw - 2 * var(--space-lg)) / var(--widest)));
+  text-shadow: 0 0.02em 0.1em rgb(0 0 0 / 0.45), 0 0.04em 0.5em rgb(0 0 0 / 0.5); text-wrap: balance; text-align: center;
+}
+.video-text[data-side='-1'] { text-align: left; }
+.video-text[data-side='1'] { text-align: right; }
+/* The line before melts away while the next one flows in */
+.video-text.is-gone { animation: line-out 0.45s cubic-bezier(0.4, 0, 0.6, 1) both; }
+@keyframes line-out { to { opacity: 0; translate: 0 -0.22em; } }
+/* Room around each word, so the soft edge never cuts off a long tail or a tall loop */
+.video-text .lyric-word { display: inline-block; white-space: pre; padding: 0.24em 0.2em; margin: -0.24em -0.2em; will-change: opacity, transform; }
+.video-text .is-key { color: color-mix(in oklab, var(--v-a) 60%, var(--v-light)); }
+/* Written: a soft edge travels over the word from left to right */
+.m-write .lyric-word {
+  padding: 0.42em 0.5em; margin: -0.42em -0.5em;
+  --edge: calc(var(--in, 0) * 160%); mask-image: linear-gradient(90deg, #000 calc(var(--edge) - 60%), transparent var(--edge)); -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--edge) - 60%), transparent var(--edge));
+  transform: translateY(calc(var(--lift, 0) * -0.025em));
+}
+/* Drifting: fades up out of the picture, barely moving */
+.m-drift .lyric-word { opacity: var(--in, 0); transform: translateY(calc((1 - var(--in, 0)) * 0.16em - var(--lift, 0) * 0.02em)) scale(calc(0.97 + 0.03 * var(--in, 0))); }
+/* Rising: comes up from behind a soft edge under the line */
+.m-rise .lyric-word {
+  --edge: calc(var(--in, 0) * 150%); mask-image: linear-gradient(0deg, transparent calc(100% - var(--edge)), #000 calc(150% - var(--edge))); -webkit-mask-image: linear-gradient(0deg, transparent calc(100% - var(--edge)), #000 calc(150% - var(--edge)));
+  transform: translateY(calc((1 - var(--in, 0)) * 0.42em));
+}
+/* Bouncing: swells a little while it is sung */
+.m-bounce .lyric-word { opacity: var(--in, 0); transform: translateY(calc((1 - var(--in, 0)) * 0.3em - var(--lift, 0) * 0.07em)) rotate(calc(var(--r) * (1 - var(--in, 0)) * 14deg)) scale(calc(0.86 + 0.14 * var(--in, 0) + 0.035 * var(--lift, 0))); }
+.l-glow { text-shadow: 0 0 6px color-mix(in oklab, var(--v-a) 80%, transparent), 0 0 26px var(--v-a), 0 1px 20px var(--v-deep); }
+.l-paper { line-height: 1.42; text-shadow: none; }
+.l-paper .lyric-word { padding: 0 0.22em 0.04em; margin: 0; color: var(--v-deep); background: var(--color-on-dark); clip-path: polygon(1% 5%, 98% 0, 100% 94%, 3% 100%); }
+.l-paper .lyric-word.is-key { color: var(--v-deep); background: var(--v-a); }
+/* Animations off: words only fade in */
+.is-still .video-text.is-gone { animation-duration: 1ms; }
+.is-still .video-text .lyric-word { opacity: var(--in, 0); transform: none; mask-image: none; -webkit-mask-image: none; }
+
+.lyrics-foot { padding: 0 var(--space-md) max(var(--space-md), env(safe-area-inset-bottom)); }
+.lyrics-tools { display: flex; flex-wrap: wrap; min-height: 44px; margin-inline: calc(-1 * var(--space-xs)); }
+.lyrics-timing { display: flex; align-items: center; gap: var(--space-2xs); color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.lyrics input[type='range'] { flex: 1; min-width: 0; height: 24px; accent-color: var(--color-accent); cursor: pointer; }
+.lyrics-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-lg); margin-top: var(--space-xs); }
+.lyrics :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .lyric-line, .lyrics-head, .lyrics-foot, .lyrics::after { transition: none; } }
+@media (max-height: 520px) { .lyrics-timing { display: none; } .lyrics-lines { height: 100%; } .video-text { inset-block-start: 6.6rem; zoom: 0.7; } }
+
+/* Many small words over the picture: keep them readable where it is bright */
+.video-card.is-plain { background: rgb(0 0 0 / 0.45); border-radius: 16px; }

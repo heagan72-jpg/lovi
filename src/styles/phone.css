@@ -1,0 +1,90 @@
+/* Phones: a shorter Home, a 3D room you can see, and type and buttons big enough for a thumb.
+   Loaded after global.css; `body` and !important only beat page styles that load later or are written inline. */
+.player-more { display: none; }
+
+@media (max-width: 640px) {
+  /* Never zooms in on a field you tap */
+  body :is(input, select, textarea):not([type='range'], [type='checkbox'], [type='radio'], [type='color']) { font-size: 1rem !important; }
+
+  /* ---------- Bars ---------- */
+  body .shell-tab { font-size: var(--text-xs); letter-spacing: -0.01em; }
+  body .shell-topbar-right { gap: var(--space-xs); }
+  body .shell-partner { gap: 6px; }
+  body .shell-topbar .mini-player, body .shell-profile-btn { min-height: 44px; }
+  body .shell-topbar .mini-player-song { min-height: 42px; min-width: 40px; justify-content: center; }
+  body .shell-topbar .mini-player-btn { width: 42px; height: 42px; }
+
+  body .page-container { padding-bottom: var(--space-md) !important; } /* .main-content already clears the tab bar */
+
+  /* ---------- Home ---------- */
+  body .home-widget-wrapper { margin-bottom: var(--space-md); }
+  body .home-head { position: relative; gap: 0; margin-bottom: var(--space-md); }
+  body .home-head > .home-btn { position: absolute; right: 0; bottom: 0; min-height: 44px; }
+  body .splitflap-mode-btn { min-height: 44px; padding: 0 var(--space-md); }
+  body .home-btn, body .btn-primary, body .btn-outline, body .btn-secondary { min-height: 44px; }
+  body .home-notice { flex-wrap: nowrap; gap: var(--space-sm); margin-bottom: var(--space-md); padding: var(--space-sm); }
+  body .home-notice-body { flex: 1; }
+  body .home-notice-title { font-size: var(--text-sm); line-height: 1.35; }
+  body .home-notice-text { display: none; }
+
+  body .hero-activity-combo-grid { gap: var(--space-sm); margin-bottom: 0; }
+  body .partner-now { min-height: 250px; }
+  body .retro-side-strip-content { padding: var(--space-sm) 0; }
+  body .retro-side-strip-content > div > div:first-child { padding-inline: var(--space-md); }
+  /* One row you can swipe */
+  body .user-activity-chips-wrap { flex-wrap: nowrap; overflow-x: auto; padding: 2px var(--space-md); scrollbar-width: none; }
+  body .user-activity-chips-wrap::-webkit-scrollbar { display: none; }
+  body .home-panel.compact-side-strip .user-activity-chip { flex: none; min-height: 44px; }
+  body .user-activity-chip.active { order: -1; }
+
+  body .places { display: flex; gap: var(--space-sm); margin-inline: calc(-1 * var(--space-sm)); padding-inline: var(--space-sm); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--space-sm); scrollbar-width: none; }
+  body .places::-webkit-scrollbar { display: none; }
+  body .place { flex: 0 0 148px; scroll-snap-align: start; }
+  body .place-scene { height: 92px; }
+  body .place-text { padding: var(--space-xs) var(--space-sm) var(--space-sm); }
+
+  /* The list and the switches open in the song sheet */
+  .player-sheet-bar { position: sticky; inset-block-start: 0; z-index: 2; padding-block-end: var(--space-2xs); background: var(--color-surface); }
+  .player-sheet .player-list { scroll-margin-block-start: 60px; }
+  :not(.player-sheet-inner) > .player .player-list { display: none; }
+  :not(.player-sheet-inner) > .player .player-more { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; margin-top: var(--space-xs); padding: 0; border: 0; border-block-start: 1px solid var(--color-rule); background: none; color: var(--color-ink); font-size: var(--text-md); font-weight: 600; cursor: pointer; }
+  :not(.player-sheet-inner) > .player .player-now { gap: var(--space-md); padding: var(--space-md) var(--space-md) var(--space-xs); }
+  :not(.player-sheet-inner) > .player .deck { width: 210px; }
+  :not(.player-sheet-inner) > .player .player-title { font-size: var(--text-lg); }
+
+  body .next-date-card { gap: 0; }
+  body .next-date-btn-dates, body .next-date-btn-add, body .next-date-btn-action { min-height: 44px; font-size: var(--text-sm); }
+  body .next-date-btn-action { border-radius: var(--radius-control); }
+
+  body .reunion-tz-status, body .reunion-tz-times, body .reunion-tz-divider, body .reunion-clock-city, body .reunion-flip-unit-label { font-size: var(--text-xs); }
+  body .reunion-customize-btn { min-height: 44px; padding-inline: var(--space-md); font-size: var(--text-sm); }
+  body .reunion-destination-badge { font-size: var(--text-sm); }
+
+  /* ---------- 3D room: the picture fills the screen, what you do is in a row under it ---------- */
+  body .room-head { gap: var(--space-xs) !important; margin-bottom: var(--space-xs) !important; }
+  body .room-head h1 { margin: 0 !important; font-size: var(--text-lg) !important; }
+  body .room-head p { display: none; }
+  body .room-head .scroll-pills-row > button { min-height: 44px; flex: none; }
+  body .room-head [id^='room-pill-'] > svg { display: none; } /* all three rooms fit side by side */
+  body .room-below { grid-template-columns: minmax(0, 1fr); }
+  body .room-viewport { background: var(--color-surface) !important; height: max(420px, calc(100dvh - 252px - env(safe-area-inset-bottom, 0px))) !important; }
+  body .room-viewport-picture { height: calc(100% - 60px) !important; }
+  body .room-viewport-action-buttons { inset: auto 0 0 0 !important; box-sizing: border-box; flex-direction: row !important; align-items: center !important; justify-content: safe center; gap: var(--space-xs) !important; max-width: none !important; height: 60px; padding: 0 var(--space-xs); overflow-x: auto; scrollbar-width: none; touch-action: pan-x; background: var(--color-surface); border-block-start: 1px solid var(--color-rule); }
+  body .room-viewport-action-buttons::-webkit-scrollbar { display: none; }
+  body .room-viewport-action-buttons .room-actions { display: contents !important; }
+  body .room-viewport-action-buttons .room-btn { flex: none; }
+  body .room-viewport-action-buttons .is-main { order: -1; }
+  body .room-tools { flex-direction: column; align-items: flex-start !important; gap: var(--space-xs) !important; }
+  body .room-tools .room-tv { flex-direction: column; }
+  body .room-tools .room-btn { width: 44px; padding: 0; }
+  body .room-tools .room-btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body .room-mobile-dpad-container { bottom: 68px !important; }
+  body .room-pad button { background: color-mix(in srgb, var(--color-surface) 72%, transparent); border-color: transparent; }
+  body .room-viewport .room-theme-title-text { display: none; } /* it is the page title */
+  body .room-audio-pill .mini-player-btn { width: 40px; height: 40px; }
+  body .room-audio-pill .mini-player-song { min-width: 36px; min-height: 40px; }
+
+  /* ---------- Settings ---------- */
+  body .settings-look button { min-height: 44px; }
+  body .settings-activity { min-height: 44px; font-size: var(--text-sm) !important; }
+}

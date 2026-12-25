@@ -1,0 +1,32 @@
+/* Memories and Letters */
+.memories-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-block-end: var(--space-md); }
+.memories-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.memories-head h1 { margin: 0; font-size: var(--header-size); }
+.memories-head button, .memories-empty button, .memories-slide-bar button { min-height: 44px; }
+.memories-empty { display: grid; justify-items: start; gap: var(--space-sm); max-width: 480px; padding-block: var(--space-xl); }
+.memories-empty h2 { margin: 0; font-size: var(--text-xl); }
+.memories-empty p { margin: 0; color: var(--color-ink-2); line-height: 1.5; }
+
+.memories-stage { position: relative; height: clamp(260px, min(84vw, 62vh), 560px); overflow: hidden; border-radius: var(--radius-panel); }
+.memories-slide-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-block-start: var(--space-md); }
+.memories-slide-bar label { display: flex; align-items: center; gap: var(--space-xs); margin-inline-start: auto; font-size: var(--text-sm); }
+.memories-slide-bar select { min-height: 44px; padding: 0 var(--space-sm); color: var(--color-ink); background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius-control); }
+
+.memories-filter { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-end: var(--space-lg); }
+.memories-filter button { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); color: var(--color-ink); background: none; border: 1px solid var(--color-rule); border-radius: var(--radius-control); cursor: pointer; }
+.memories-filter button[aria-pressed='true'] { font-weight: 600; background: var(--color-accent-soft); border-color: var(--color-accent); }
+.memories-stories { display: grid; max-width: 720px; }
+.memories-stories button { display: flex; gap: var(--space-md); width: 100%; padding: var(--space-md) 0; text-align: start; color: var(--color-ink); background: none; border: 0; border-block-end: 1px solid var(--color-rule); cursor: pointer; }
+.memories-stories img { width: 112px; height: 112px; flex: none; object-fit: cover; border-radius: var(--radius-control); }
+.memories-stories button > span { display: grid; align-content: start; gap: var(--space-2xs); min-width: 0; }
+.memories-stories strong { font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 600; }
+.memories-stories small { font-size: var(--text-sm); color: var(--color-ink-2); }
+.memories-stories span span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-height: 1.5; }
+
+/* Prints standing on wooden boards */
+.memories-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); row-gap: var(--space-xl); }
+.memories-shelf button { position: relative; display: grid; justify-self: stretch; margin-inline: 10px; margin-block-end: 14px; padding: 8px 8px 10px; text-align: start; color: var(--scene-ink); background: var(--color-on-dark); border: 0; border-radius: 3px; box-shadow: 0 2px 6px rgb(0 0 0 / 0.18); cursor: pointer; }
+.memories-shelf button::after { content: ''; position: absolute; inset: 100% -10px auto; height: 14px; background: linear-gradient(var(--scene-wood), var(--scene-wood-dark)); }
+.memories-shelf img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.memories-shelf strong { margin-block-start: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-sm); }
+.memories-shelf small { font-size: var(--text-xs); }

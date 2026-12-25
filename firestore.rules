@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Pairing itself is decided in the Realtime Database (database.rules.json).
+// Here each person writes only their own profile, and a couple's records open only to its two members.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // New couple ids are "couple_<uid>_<uid>" and solo ids "solo_<uid>", so the id names its members.
+    // Accounts without a partner may also save under "<uid>_partner-pending".
+    function names(id, uid) {
+      return id.matches('(.*_)?' + uid + '(_.*)?');
+    }
+
+    function myCoupleId() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('coupleId', '');
+    }
+
+    // Older couples have ids like "couple-1700000000000", which only their own profiles point to.
+    function member(id) {
+      return signedIn() && (names(id, request.auth.uid) || myCoupleId() == id);
+    }
+
+    function coupleIdOk(before) {
+      let id = request.resource.data.get('coupleId', null);
+      return id == null || id == before || names(id, request.auth.uid) || id.matches('couple-[0-9]{13}');
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (uid == request.auth.uid || resource.data.get('partnerId', null) == request.auth.uid);
+      allow create: if signedIn() && uid == request.auth.uid && coupleIdOk(null);
+      allow update: if signedIn() && uid == request.auth.uid && coupleIdOk(resource.data.get('coupleId', null));
+    }
+
+    match /{store}/{id} {
+      allow read, write: if store in ['couples', 'rooms', 'cinema', 'letters', 'sticky_notes', 'events', 'capsules', 'photobooth', 'vinyl_shelf'] && member(id);
+      allow read: if store == 'memories' && member(id);
+    }
+
+    // Channel names are lowercase and end with the couple id: "game_<game>_<couple id>"
+    match /{store}/{channel} {
+      allow read, write: if store in ['mini_games', 'live_events'] && signedIn()
+        && (names(channel, request.auth.uid.lower()) || (myCoupleId().matches('couple-[0-9]{13}') && channel.matches('game_.*_' + myCoupleId())));
+    }
+  }
+}

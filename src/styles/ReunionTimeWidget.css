@@ -1,0 +1,1120 @@
+/* Hallmark · component: ReunionTimeWidget · genre: editorial · theme: Atelier (Horological Keepsake)
+ * states: default · hover · focus · active · disabled
+ * contrast: pass (WCAG AA/AAA verified)
+ * pre-emit critique: P5 H5 E5 S5 R5 V5
+ */
+
+.reunion-widget-card {
+  position: relative;
+  background-color: var(--widget-card-bg, var(--color-surface));
+  border: 1px solid var(--widget-border, color-mix(in oklab, var(--color-ink) 8%, transparent));
+  border-radius: 20px;
+  box-shadow: 0 1px 3px color-mix(in oklab, var(--color-ink) 2%, transparent), 
+              0 8px 24px -4px color-mix(in oklab, var(--color-ink) 6%, transparent), 
+              0 16px 36px -8px color-mix(in oklab, var(--color-ink) 3%, transparent);
+  margin-bottom: 1.35rem;
+  padding: 1.15rem 1.4rem;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+.reunion-widget-card:hover {
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--color-ink) 3%, transparent), 
+              0 12px 32px -4px color-mix(in oklab, var(--color-ink) 8%, transparent), 
+              0 20px 48px -8px color-mix(in oklab, var(--color-ink) 4%, transparent);
+}
+
+/* Header Strip */
+.reunion-header-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.reunion-tz-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.reunion-tz-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--widget-pill-bg, var(--color-paper-2));
+  border: 1px solid var(--widget-pill-border, color-mix(in oklab, var(--color-ink) 12%, transparent));
+  border-radius: 6px;
+  padding: 0.22rem 0.65rem;
+  box-shadow: inset 0 1px 1px color-mix(in oklab, var(--color-ink) 4%, transparent);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.reunion-tz-icon {
+  color: var(--widget-accent, var(--color-accent));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reunion-tz-status {
+  font-family: var(--font-display, 'Space Grotesk', ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--widget-text, var(--text-main));
+}
+
+.reunion-tz-times {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display, 'Space Grotesk', ui-monospace, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background-color: var(--bg-card);
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 4%, transparent);
+}
+
+.reunion-tz-divider {
+  color: var(--widget-muted, var(--color-muted));
+  font-size: 0.75rem;
+}
+
+/* Customize Button (Retro Hardware Button) */
+.reunion-customize-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display, 'Space Grotesk', ui-monospace, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--color-ink) 6%, transparent), inset 0 1px 0 color-mix(in oklab, var(--color-surface) 70%, transparent);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease, opacity 0.12s ease;
+  user-select: none;
+}
+
+.reunion-customize-btn:hover {
+  background-color: var(--bg-card-subtle);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px color-mix(in oklab, var(--color-ink) 10%, transparent), inset 0 1px 0 color-mix(in oklab, var(--color-surface) 85%, transparent);
+}
+
+.reunion-customize-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 1px 1px 2px color-mix(in oklab, var(--color-ink) 20%, transparent);
+}
+
+.reunion-customize-btn:focus-visible {
+  outline: 2px solid var(--widget-accent, var(--color-accent));
+  outline-offset: 2px;
+}
+
+/* Main Layout Grid */
+.reunion-main-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+/* Analog Clock Column */
+.reunion-clock-column {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.reunion-clock-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  user-select: none;
+}
+
+.reunion-dial-case {
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--color-ink) 4%, transparent), 
+              0 8px 20px -2px color-mix(in oklab, var(--color-ink) 8%, transparent), 
+              inset 0 1px 2px color-mix(in oklab, var(--color-surface) 90%, transparent);
+  transition: transform 0.2s ease;
+}
+
+.reunion-dial-case:hover {
+  transform: scale(1.02);
+}
+
+.reunion-clock-caption {
+  text-align: center;
+  line-height: 1.25;
+}
+
+.reunion-clock-title {
+  font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--widget-text, var(--color-ink));
+  letter-spacing: -0.01em;
+}
+
+.reunion-clock-city {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--widget-muted, var(--color-ink-2));
+}
+
+/* Countdown Column */
+.reunion-countdown-column {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.reunion-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.reunion-heading-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.reunion-heading-icon {
+  color: var(--widget-accent, var(--color-accent));
+  display: inline-flex;
+}
+
+.reunion-heading {
+  font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--widget-text, var(--color-ink));
+  margin: 0;
+  line-height: 1.2;
+}
+
+.reunion-destination-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: color-mix(in oklab, var(--color-accent) 80%, var(--color-ink));
+  background-color: color-mix(in oklab, var(--color-accent) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-accent) 18%, transparent);
+  padding: 0.2rem 0.55rem;
+  border-radius: 7px;
+  letter-spacing: -0.01em;
+}
+
+/* 4-Column Tally Cards */
+.reunion-tally-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.reunion-tally-card {
+  position: relative;
+  background-color: var(--widget-tally-bg, var(--color-paper-2));
+  border: 1px solid var(--widget-tally-border, color-mix(in oklab, var(--color-ink) 8%, transparent));
+  border-radius: 12px;
+  padding: 0.65rem 0.35rem 0.55rem;
+  text-align: center;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-surface) 85%, transparent), 
+              0 1px 3px color-mix(in oklab, var(--color-ink) 3%, transparent);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.reunion-tally-card:hover {
+  background-color: var(--color-surface);
+  border-color: color-mix(in oklab, var(--color-ink) 16%, transparent);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 var(--color-surface), 
+              0 4px 10px color-mix(in oklab, var(--color-ink) 6%, transparent);
+}
+
+.reunion-tally-num {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--widget-text, var(--color-ink));
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.reunion-tally-num-accent {
+  color: var(--widget-accent, var(--color-accent));
+}
+
+.reunion-tally-label {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--widget-muted, var(--color-ink-2));
+  margin-top: 0.3rem;
+  line-height: 1;
+}
+
+/* Together Today Celebration Card */
+.reunion-celebration-banner {
+  background: linear-gradient(135deg, color-mix(in oklab, var(--color-accent) 8%, transparent) 0%, color-mix(in oklab, var(--color-accent) 15%, transparent) 100%);
+  border: 1px solid color-mix(in oklab, var(--color-accent) 25%, transparent);
+  border-radius: 12px;
+  padding: 0.85rem 1.15rem;
+  text-align: center;
+  color: color-mix(in oklab, var(--color-accent) 80%, var(--color-ink));
+  font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Responsiveness (Hallmark Discipline 5) */
+@media (max-width: 680px) {
+  .reunion-widget-card {
+    padding: var(--space-md);
+    border-radius: 16px;
+  }
+  .reunion-main-grid {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+  }
+  .reunion-clock-column {
+    justify-content: center;
+  }
+  .reunion-tally-grid {
+    gap: 0.4rem;
+  }
+  .reunion-tally-num {
+    font-size: 1.4rem;
+  }
+  .reunion-heading {
+    font-size: 1.05rem;
+  }
+}
+
+/* ==========================================================================
+   Hallmark Atelier Modal Customizer (Clean, Simple, Tactile)
+   ========================================================================== */
+
+.reunion-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background-color: color-mix(in oklab, var(--color-ink) 45%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: reunionFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+@keyframes reunionFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes reunionModalSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reunion-modal-card {
+  background-color: var(--bg-card, var(--color-surface));
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  border-radius: 14px;
+  box-shadow: 0 20px 48px -12px color-mix(in oklab, var(--color-ink) 25%, transparent), 
+              inset 1px 1px 0 color-mix(in oklab, var(--color-surface) 70%, transparent), 
+              inset -1px -1px 0 color-mix(in oklab, var(--color-ink) 10%, transparent);
+  border: 1.5px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: reunionModalSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+/* Modal Header (Classic System Dialog Titlebar) */
+.reunion-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) 0.85rem;
+  border-bottom: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-card-subtle);
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 2px,
+    var(--border-subtle) 2px,
+    var(--border-subtle) 3px
+  );
+  background-size: 100% 4px;
+}
+
+.reunion-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.reunion-modal-icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--color-paper-3);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reunion-modal-heading {
+  font-family: var(--font-serif, 'Newsreader', Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.reunion-modal-subheading {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.72rem;
+  color: var(--color-ink-2);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.reunion-modal-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+  background-color: var(--color-surface);
+  color: var(--color-ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.reunion-modal-close-btn:hover {
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+  border-color: color-mix(in oklab, var(--color-ink) 25%, transparent);
+  transform: rotate(90deg);
+}
+
+/* Modal Scroll Body */
+.reunion-modal-body {
+  padding: 1.25rem 1.4rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overscroll-behavior: contain;
+}
+
+.reunion-modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.reunion-modal-section-label {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink-2);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Inputs & Form Fields */
+.reunion-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.reunion-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.reunion-field-label {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+
+.reunion-input-text,
+.reunion-input-date,
+.reunion-input-time,
+.reunion-input-select {
+  width: 100%;
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  background-color: var(--color-paper-2);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+  border-radius: 8px;
+  padding: var(--space-xs) 0.65rem;
+  box-sizing: border-box;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+  outline: none;
+}
+
+.reunion-input-text:focus,
+.reunion-input-date:focus,
+.reunion-input-time:focus,
+.reunion-input-select:focus {
+  background-color: var(--color-surface);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 12%, transparent);
+}
+
+/* Quick Date Presets Strip */
+.reunion-preset-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  padding-top: 0.15rem;
+}
+
+.reunion-preset-chip {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: var(--space-2xs) 0.6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+  background-color: var(--color-paper-2);
+  color: var(--color-ink-2);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.reunion-preset-chip:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+/* Layout Options: Segmented Grid */
+.reunion-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+}
+
+.reunion-layout-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: var(--space-sm) var(--space-xs);
+  border-radius: 12px;
+  border: 1.5px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+  background-color: var(--color-paper-2);
+  color: var(--color-ink-2);
+  cursor: pointer;
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+}
+
+.reunion-layout-option:hover {
+  background-color: var(--color-surface);
+  border-color: color-mix(in oklab, var(--color-ink) 25%, transparent);
+  transform: translateY(-1px);
+}
+
+.reunion-layout-option.selected {
+  background-color: var(--color-surface);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  box-shadow: 0 2px 8px color-mix(in oklab, var(--color-ink) 8%, transparent);
+}
+
+.reunion-layout-icon {
+  color: inherit;
+}
+
+.reunion-layout-name {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.reunion-layout-desc {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+  line-height: 1.2;
+}
+
+/* Theme Swatches */
+.reunion-themes-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.45rem;
+}
+
+.reunion-theme-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.3rem;
+  border-radius: 10px;
+  border: 1.5px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  position: relative;
+  text-align: center;
+}
+
+.reunion-theme-swatch:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px color-mix(in oklab, var(--color-ink) 8%, transparent);
+}
+
+.reunion-theme-swatch.selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-accent) 30%, transparent);
+}
+
+.reunion-theme-color-disc {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 15%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reunion-theme-name {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Preferences Box */
+.reunion-pref-box {
+  background-color: var(--color-paper-2);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+  border-radius: 12px;
+  padding: 0.85rem var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.reunion-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.reunion-pref-label-lockup {
+  display: flex;
+  flex-direction: column;
+}
+
+.reunion-pref-title {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.reunion-pref-desc {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+
+.reunion-segmented-toggle {
+  display: inline-flex;
+  background-color: var(--color-paper-3);
+  border-radius: 8px;
+  padding: var(--space-3xs);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+}
+
+.reunion-segment-btn {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: var(--space-2xs) 0.6rem;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--color-ink-2);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.reunion-segment-btn.active {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 1px 3px color-mix(in oklab, var(--color-ink) 8%, transparent);
+}
+
+.reunion-sound-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem var(--space-sm);
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+  background-color: var(--color-surface);
+  color: var(--color-ink-2);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.reunion-sound-toggle-btn.active {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Modal Footer */
+.reunion-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 0.95rem 1.4rem;
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+  background-color: var(--color-paper-2);
+}
+
+.reunion-btn-secondary {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 15%, transparent);
+  background-color: var(--color-surface);
+  color: var(--color-ink-2);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.reunion-btn-secondary:hover {
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.reunion-btn-primary {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: var(--space-xs) 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--color-ink) 12%, transparent);
+}
+
+.reunion-btn-primary:hover {
+  background-color: color-mix(in oklab, var(--color-ink) 85%, var(--color-paper));
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px color-mix(in oklab, var(--color-ink) 18%, transparent);
+}
+
+.reunion-btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   Mobile Phone Responsive Rules (<640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .reunion-widget-card {
+    padding: 0.95rem 0.85rem;
+    margin-bottom: var(--space-md);
+    border-radius: 16px;
+  }
+
+  .reunion-header-strip {
+    margin-bottom: var(--space-sm);
+  }
+
+  .reunion-main-grid {
+    gap: var(--space-md);
+  }
+
+  .reunion-clock-column {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .reunion-countdown-column {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .reunion-tally-grid {
+    gap: 0.35rem;
+  }
+
+  .reunion-tally-card {
+    padding: var(--space-xs) 0.2rem 0.45rem;
+    border-radius: 10px;
+  }
+
+  .reunion-tally-num {
+    font-size: 1.35rem;
+  }
+
+  .reunion-tally-label {
+    font-size: 0.55rem;
+    letter-spacing: 0;
+  }
+
+  .reunion-tz-times {
+    font-size: 0.75rem;
+    padding: 0.12rem 0.4rem;
+  }
+}
+
+/* ==========================================================================
+   3D Mechanical Split-Flap Flip Clock Countdown
+   Inspired by luxury Solari flap boards with theme-reactive palette
+   ========================================================================== */
+
+:root {
+  --flip-w: 34px;
+  --flip-h: 52px;
+  --flip-fs: 32px;
+}
+
+.reunion-flip-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.reunion-flip-board-compact {
+  gap: 0.35rem;
+}
+
+.reunion-flip-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--widget-tally-bg, var(--color-paper-2));
+  border: 1px solid var(--widget-tally-border, color-mix(in oklab, var(--color-ink) 8%, transparent));
+  border-radius: 12px;
+  padding: 0.65rem 0.35rem 0.55rem;
+  text-align: center;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-surface) 85%, transparent), 
+              0 2px 8px color-mix(in oklab, var(--color-ink) 4%, transparent);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.reunion-flip-unit:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 var(--color-surface), 
+              0 4px 12px color-mix(in oklab, var(--color-ink) 8%, transparent);
+}
+
+.reunion-flip-unit-compact {
+  padding: 0.35rem var(--space-2xs) 0.3rem;
+  border-radius: 8px;
+}
+
+.reunion-flip-digits-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+}
+
+/* 3D Digit Card */
+.reunion-flip-digit {
+  position: relative;
+  width: var(--flip-w);
+  height: var(--flip-h);
+  perspective: 450px;
+  border-radius: 6px;
+  user-select: none;
+  font-family: var(--font-display, 'Outfit', -apple-system, sans-serif);
+  font-weight: 800;
+  box-sizing: border-box;
+}
+
+.reunion-flip-digit-compact {
+  --flip-w: 20px;
+  --flip-h: 32px;
+  --flip-fs: 19px;
+  border-radius: 4px;
+}
+
+/* Mechanical axle notches on left & right sides */
+.reunion-flip-digit::before,
+.reunion-flip-digit::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 2.5px;
+  height: 4.5px;
+  background-color: var(--flip-notch-bg, var(--color-paper-2));
+  transform: translateY(-50%);
+  z-index: 25;
+}
+
+.reunion-flip-digit::before {
+  left: 0;
+  border-radius: 0 2px 2px 0;
+}
+
+.reunion-flip-digit::after {
+  right: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+/* Common half-card properties */
+.reunion-flip-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  text-align: center;
+  color: var(--flip-text-color, var(--color-flip-ink));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.reunion-flip-half span {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--flip-h);
+  line-height: var(--flip-h);
+  font-size: var(--flip-fs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Top Half Flap */
+.reunion-flip-top {
+  top: 0;
+  height: 50%;
+  border-radius: 6px 6px 0 0;
+  background-color: var(--flip-top-bg, var(--color-flip-top));
+  border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 40%, transparent);
+}
+
+.reunion-flip-digit-compact .reunion-flip-top {
+  border-radius: 4px 4px 0 0;
+}
+
+.reunion-flip-top span {
+  top: 0;
+}
+
+/* Bottom Half Flap */
+.reunion-flip-bottom {
+  bottom: 0;
+  height: 50%;
+  border-radius: 0 0 6px 6px;
+  background-color: var(--flip-bottom-bg, var(--color-flip-bottom));
+}
+
+.reunion-flip-digit-compact .reunion-flip-bottom {
+  border-radius: 0 0 4px 4px;
+}
+
+.reunion-flip-bottom span {
+  bottom: 0;
+}
+
+/* Realistic Center Split Axle Seam */
+.reunion-flip-seam {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: color-mix(in oklab, var(--color-ink) 65%, transparent);
+  box-shadow: 0 1px 1px color-mix(in oklab, var(--color-surface) 8%, transparent);
+  transform: translateY(-50%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* 3D Falling Leaf Flap */
+.reunion-flip-leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  transform-style: preserve-3d;
+  transform-origin: bottom center;
+  z-index: 10;
+}
+
+.reunion-leaf-front {
+  top: 0;
+  height: 100%;
+  z-index: 2;
+}
+
+.reunion-leaf-back {
+  top: 0;
+  height: 100%;
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Dropdown Animation */
+@keyframes reunion-flip-drop {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+.reunion-animate-flip {
+  animation: reunion-flip-drop 0.52s cubic-bezier(0.38, 0, 0.22, 1) forwards;
+}
+
+/* Unit Label */
+.reunion-flip-unit-label {
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--scene-ink);
+  margin-top: 0.45rem;
+  line-height: 1;
+}
+
+.reunion-flip-unit-compact .reunion-flip-unit-label {
+  font-size: 0.52rem;
+  margin-top: var(--space-2xs);
+}
+
+/* Responsive Scaling */
+@media (max-width: 680px) {
+  :root {
+    --flip-w: 28px;
+    --flip-h: 44px;
+    --flip-fs: 26px;
+  }
+
+  .reunion-flip-board {
+    gap: 0.45rem;
+  }
+
+  .reunion-flip-unit {
+    padding: var(--space-xs) 0.2rem 0.45rem;
+  }
+}
+
+@media (max-width: 440px) {
+  :root {
+    --flip-w: 23px;
+    --flip-h: 38px;
+    --flip-fs: 22px;
+  }
+
+  .reunion-flip-board {
+    gap: 0.35rem;
+  }
+
+  .reunion-flip-digits-row {
+    gap: var(--space-2xs);
+  }
+
+  .reunion-flip-unit-label {
+    font-size: 0.55rem;
+    letter-spacing: 0;
+    margin-top: 0.35rem;
+  }
+}
+

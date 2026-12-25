@@ -1,0 +1,12 @@
+node_modules
+dist
+*.log
+.env
+.env.*
+!.env.example
+.vercel
+.firebase
+*.mp3
+*.m4a
+*.mp4
+*adminsdk*.json

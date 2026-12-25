@@ -1,0 +1,283 @@
+:root, [data-theme='default'] {
+  /* Hallmark Anti-AI-Slop Keepsake Palette: Warm Ivory, Linen, Pressed Terracotta & Deep Charcoal */
+  --bg-main: #FBF8F4;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #F6F2EB;
+  --bg-muted: #ECE5DC;
+  --bg-sidebar: #F7F3EC;
+  
+  --primary: #9BAEA2;
+  --primary-hover: #869B8E;
+  --primary-light: #E8EFE8;
+  --primary-dark: #202722;
+  
+  --secondary: #2B3A4C;
+  --secondary-hover: #1E2B3A;
+  --secondary-light: #EBF1F6;
+  --secondary-dark: #19232F;
+
+  --accent-sage: #DCE6D5;
+  --accent-navy: #2B3A4C;
+  --accent-terracotta: #C85A48;
+  --accent-sand: #EFE5D8;
+  --accent-blue: #DCE5ED;
+  --accent-warm: #C85A48;
+  --accent-peach: #F6ECE5;
+  
+  --text-main: #201A18;
+  --text-muted: #6B625C;
+  --text-light: #8E847D;
+  --text-eyebrow: #7A7068;
+  
+  /* Hallmark Hairline Borders & Physical Micro-Shadows (No cartoon ink lines) */
+  --border-subtle: rgba(44, 38, 34, 0.08);
+  --border-focus: #201A18;
+  --border-cartoon: 1px solid rgba(44, 38, 34, 0.09);
+  --border-cartoon-subtle: 1px solid rgba(44, 38, 34, 0.08);
+  --cartoon-border-color: rgba(44, 38, 34, 0.08);
+  
+  --shadow-sm: 0 1px 2px rgba(32, 26, 24, 0.03), 0 2px 6px rgba(32, 26, 24, 0.02);
+  --shadow-md: 0 2px 4px rgba(32, 26, 24, 0.03), 0 8px 20px -4px rgba(32, 26, 24, 0.05);
+  --shadow-lg: 0 4px 8px rgba(32, 26, 24, 0.03), 0 16px 36px -6px rgba(32, 26, 24, 0.08);
+  --shadow-card: 0 1px 3px rgba(32, 26, 24, 0.02), 0 6px 18px -4px rgba(32, 26, 24, 0.04);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  /* Typography Style: Literary Atelier (Newsreader serif + Plus Jakarta Sans + Outfit) */
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-heading: 'Newsreader', Georgia, serif;
+  --font-handwriting: 'Caveat', cursive;
+  --heading-weight: 500;
+  --heading-letter-spacing: -0.025em;
+  --heading-line-height: 1.18;
+  --quote-style: italic;
+  --typography-name: 'Literary Atelier';
+  
+  --transition-smooth: background-color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Starlit Midnight Theme — Celestial Modern */
+[data-theme='midnight'] {
+  --bg-main: #1D2430;
+  --bg-card: #252F3E;
+  --bg-card-subtle: #2C3748;
+  --bg-muted: #181E27;
+  --bg-sidebar: #18202C;
+  
+  --primary: #8FA885;
+  --primary-hover: #7E9774;
+  --primary-light: #2D3A30;
+  --primary-dark: #A5BE9C;
+  
+  --secondary: #8BA2C4;
+  --secondary-hover: #9CB2D2;
+  --secondary-light: #2C3A4D;
+  --secondary-dark: #AFC3E0;
+  
+  --text-main: #F1F4F0;
+  --text-muted: #CBD5E1;
+  --text-light: #94A3B8;
+  --text-eyebrow: #A5BE9C;
+  
+  --border-subtle: #333F52;
+  --border-focus: #8FA885;
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.3);
+
+  /* Typography: Celestial Modern — Clean geometric lines, luminous nighttime precision */
+  --font-serif: 'Space Grotesk', -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Outfit', sans-serif;
+  --font-heading: 'Space Grotesk', -apple-system, sans-serif;
+  --heading-weight: 600;
+  --heading-letter-spacing: -0.035em;
+  --heading-line-height: 1.18;
+  --quote-style: normal;
+  --typography-name: 'Celestial Modern';
+}
+
+/* Warm Linen & Cedar — Artisanal Heritage */
+[data-theme='cedar'] {
+  --bg-main: #F6F2EC;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #FAF7F2;
+  --bg-muted: #ECE5DC;
+  --bg-sidebar: #F2ECE4;
+  
+  --primary: #9C7A63;
+  --primary-hover: #8B6B55;
+  --primary-light: #EFE6DF;
+  --primary-dark: #6F523E;
+  
+  --secondary: #3C4A5A;
+  --secondary-hover: #303C49;
+  --secondary-light: #E8EDF2;
+  --secondary-dark: #232B34;
+  
+  --text-main: #322A25;
+  --text-muted: #736760;
+  --text-light: #9F938C;
+  --text-eyebrow: #8B6B55;
+  
+  --border-subtle: #E5DDD3;
+  --border-focus: #9C7A63;
+
+  /* Typography: Artisanal Heritage — Rich, high-contrast bookshop serif & warm wooden hearth */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --heading-weight: 600;
+  --heading-letter-spacing: -0.015em;
+  --heading-line-height: 1.22;
+  --quote-style: italic;
+  --typography-name: 'Artisanal Heritage';
+}
+
+/* Forest Mist — Nordic Botanical */
+[data-theme='forest'] {
+  --bg-main: #F2F5F2;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #F7FAF7;
+  --bg-muted: #E2E8E2;
+  --bg-sidebar: #EBF0EB;
+  
+  --primary: #5E7A68;
+  --primary-hover: #4F6758;
+  --primary-light: #DFE8E2;
+  --primary-dark: #3F5246;
+  
+  --secondary: #31424C;
+  --secondary-hover: #26343C;
+  --secondary-light: #E6EDF2;
+  --secondary-dark: #1E282E;
+  
+  --text-main: #252D27;
+  --text-muted: #626F65;
+  --text-light: #8E9B91;
+  --text-eyebrow: #5E7A68;
+  
+  --border-subtle: #DCE3DC;
+  --border-focus: #5E7A68;
+
+  /* Typography: Nordic Botanical — Serene organic serif with calm, airy proportions */
+  --font-serif: 'Lora', 'Newsreader', Georgia, serif;
+  --font-display: 'Outfit', sans-serif;
+  --font-heading: 'Lora', Georgia, serif;
+  --heading-weight: 500;
+  --heading-letter-spacing: -0.01em;
+  --heading-line-height: 1.25;
+  --quote-style: normal;
+  --typography-name: 'Nordic Botanical';
+}
+
+/* Dusty Rose & Blossom — Velvet Romance */
+[data-theme='rose'] {
+  --bg-main: #FAF5F5;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #FDF9F9;
+  --bg-muted: #F3EAEB;
+  --bg-sidebar: #F6ECEF;
+  
+  --primary: #C47B89;
+  --primary-hover: #B36877;
+  --primary-light: #F7E8EB;
+  --primary-dark: #682E3A;
+  
+  --secondary: #483842;
+  --secondary-hover: #382A33;
+  --secondary-light: #EFE8EC;
+  --secondary-dark: #2A1D25;
+  
+  --text-main: #33232A;
+  --text-muted: #7E6B74;
+  --text-light: #A8959F;
+  --text-eyebrow: #C47B89;
+  
+  --border-subtle: #EDE0E3;
+  --border-focus: #C47B89;
+
+  /* Typography: Velvet Romance — Pillow-soft organic curves & warm nostalgic love letters */
+  --font-serif: 'Fraunces', 'Newsreader', Georgia, serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-heading: 'Fraunces', Georgia, serif;
+  --heading-weight: 500;
+  --heading-letter-spacing: -0.02em;
+  --heading-line-height: 1.2;
+  --quote-style: italic;
+  --typography-name: 'Velvet Romance';
+}
+
+/* shadcn & Tailwind Theme Compatibility Variables */
+:root {
+  --foreground: oklch(0 0 0);
+  --card: oklch(0.94 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover-foreground: oklch(0 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0 0 0);
+  --accent: oklch(0.8 0 0);
+  --accent-foreground: oklch(0 0 0);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.5 0 0);
+  --input: oklch(1 0 0);
+  --ring: oklch(0 0 0 / 0.2);
+  --chart-1: oklch(0 0 0);
+  --chart-2: oklch(0.5 0 0);
+  --chart-3: oklch(0.94 0 0);
+  --chart-4: oklch(0.8 0 0);
+  --chart-5: oklch(0 0 0);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.94 0 0);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: oklch(0 0 0);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.8 0 0);
+  --sidebar-accent-foreground: oklch(0 0 0);
+  --sidebar-border: oklch(0.5 0 0);
+  --sidebar-ring: oklch(0 0 0 / 0.2);
+}
+
+.dark {
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.1 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.3 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.3 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.3 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.3 0 0);
+  --input: oklch(0.3 0 0);
+  --ring: oklch(1 0 0 / 0.2);
+  --chart-1: oklch(1 0 0);
+  --chart-2: oklch(0.7 0 0);
+  --chart-3: oklch(0.5 0 0);
+  --chart-4: oklch(0.3 0 0);
+  --chart-5: oklch(1 0 0);
+  --sidebar: oklch(0.1 0 0);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(1 0 0);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0.3 0 0);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.3 0 0);
+  --sidebar-ring: oklch(1 0 0 / 0.2);
+}

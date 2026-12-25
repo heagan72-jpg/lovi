@@ -1,0 +1,141 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && ($uid === auth.uid || data.child('partnerId').val() === auth.uid)",
+        ".write": "auth != null && $uid === auth.uid",
+        "partnerId": {
+          ".write": "auth != null && ((newData.parent().child('partnerId').val() === auth.uid && newData.parent().parent().child(auth.uid).child('partnerId').val() === $uid && !newData.parent().child('pairEmail').exists() && (data.parent().child('partnerId').val() === auth.uid || (!data.parent().child('partnerId').exists() && ((data.parent().child('coupleCode').isString() && newData.parent().parent().child(auth.uid).child('joinCode').val() === data.parent().child('coupleCode').val()) || (data.parent().child('pairEmail').isString() && data.parent().child('pairEmail').val() === auth.token.email.toLowerCase()))))) || (data.parent().child('partnerId').val() === auth.uid && !newData.parent().child('partnerId').exists() && !newData.parent().child('coupleId').exists() && !newData.parent().child('coupleCode').exists() && !newData.parent().child('pairEmail').exists()))"
+        },
+        "coupleId": {
+          ".write": "auth != null && ((newData.parent().child('partnerId').val() === auth.uid && newData.parent().parent().child(auth.uid).child('partnerId').val() === $uid && !newData.parent().child('pairEmail').exists() && (data.parent().child('partnerId').val() === auth.uid || (!data.parent().child('partnerId').exists() && ((data.parent().child('coupleCode').isString() && newData.parent().parent().child(auth.uid).child('joinCode').val() === data.parent().child('coupleCode').val()) || (data.parent().child('pairEmail').isString() && data.parent().child('pairEmail').val() === auth.token.email.toLowerCase()))))) || (data.parent().child('partnerId').val() === auth.uid && !newData.parent().child('partnerId').exists() && !newData.parent().child('coupleId').exists() && !newData.parent().child('coupleCode').exists() && !newData.parent().child('pairEmail').exists()))",
+          ".validate": "newData.val() === data.val() || (newData.parent().child('partnerId').isString() && (newData.val() === 'couple_' + $uid + '_' + newData.parent().child('partnerId').val() || newData.val() === 'couple_' + newData.parent().child('partnerId').val() + '_' + $uid))"
+        },
+        "isUserA": {
+          ".write": "auth != null && ((newData.parent().child('partnerId').val() === auth.uid && newData.parent().parent().child(auth.uid).child('partnerId').val() === $uid && !newData.parent().child('pairEmail').exists() && (data.parent().child('partnerId').val() === auth.uid || (!data.parent().child('partnerId').exists() && ((data.parent().child('coupleCode').isString() && newData.parent().parent().child(auth.uid).child('joinCode').val() === data.parent().child('coupleCode').val()) || (data.parent().child('pairEmail').isString() && data.parent().child('pairEmail').val() === auth.token.email.toLowerCase()))))) || (data.parent().child('partnerId').val() === auth.uid && !newData.parent().child('partnerId').exists() && !newData.parent().child('coupleId').exists() && !newData.parent().child('coupleCode').exists() && !newData.parent().child('pairEmail').exists()))"
+        },
+        "isPaired": {
+          ".write": "auth != null && ((newData.parent().child('partnerId').val() === auth.uid && newData.parent().parent().child(auth.uid).child('partnerId').val() === $uid && !newData.parent().child('pairEmail').exists() && (data.parent().child('partnerId').val() === auth.uid || (!data.parent().child('partnerId').exists() && ((data.parent().child('coupleCode').isString() && newData.parent().parent().child(auth.uid).child('joinCode').val() === data.parent().child('coupleCode').val()) || (data.parent().child('pairEmail').isString() && data.parent().child('pairEmail').val() === auth.token.email.toLowerCase()))))) || (data.parent().child('partnerId').val() === auth.uid && !newData.parent().child('partnerId').exists() && !newData.parent().child('coupleId').exists() && !newData.parent().child('coupleCode').exists() && !newData.parent().child('pairEmail').exists()))"
+        },
+        "isUnpaired": {
+          ".write": "auth != null && ((newData.parent().child('partnerId').val() === auth.uid && newData.parent().parent().child(auth.uid).child('partnerId').val() === $uid && !newData.parent().child('pairEmail').exists() && (data.parent().child('partnerId').val() === auth.uid || (!data.parent().child('partnerId').exists() && ((data.parent().child('coupleCode').isString() && newData.parent().parent().child(auth.uid).child('joinCode').val() === data.parent().child('coupleCode').val()) || (data.parent().child('pairEmail').isString() && data.parent().child('pairEmail').val() === auth.token.email.toLowerCase()))))) || (data.parent().child('partnerId').val() === auth.uid && !newData.parent().child('partnerId').exists() && !newData.parent().child('coupleId').exists() && !newData.parent().child('coupleCode').exists() && !newData.parent().child('pairEmail').exists()))"
+        },
+        "anniversaryDate": {
+          ".write": "auth != null && ((newData.parent().child('partnerId').val() === auth.uid && newData.parent().parent().child(auth.uid).child('partnerId').val() === $uid && !newData.parent().child('pairEmail').exists() && (data.parent().child('partnerId').val() === auth.uid || (!data.parent().child('partnerId').exists() && ((data.parent().child('coupleCode').isString() && newData.parent().parent().child(auth.uid).child('joinCode').val() === data.parent().child('coupleCode').val()) || (data.parent().child('pairEmail').isString() && data.parent().child('pairEmail').val() === auth.token.email.toLowerCase()))))) || (data.parent().child('partnerId').val() === auth.uid && !newData.parent().child('partnerId').exists() && !newData.parent().child('coupleId').exists() && !newData.parent().child('coupleCode').exists() && !newData.parent().child('pairEmail').exists()))"
+        },
+        "coupleCode": {
+          ".write": "auth != null && (data.parent().child('partnerId').val() === auth.uid && !newData.parent().child('partnerId').exists() && !newData.parent().child('coupleId').exists() && !newData.parent().child('coupleCode').exists() && !newData.parent().child('pairEmail').exists())"
+        },
+        "pairEmail": {
+          ".write": "auth != null && ((newData.parent().child('partnerId').val() === auth.uid && newData.parent().parent().child(auth.uid).child('partnerId').val() === $uid && !newData.parent().child('pairEmail').exists() && (data.parent().child('partnerId').val() === auth.uid || (!data.parent().child('partnerId').exists() && ((data.parent().child('coupleCode').isString() && newData.parent().parent().child(auth.uid).child('joinCode').val() === data.parent().child('coupleCode').val()) || (data.parent().child('pairEmail').isString() && data.parent().child('pairEmail').val() === auth.token.email.toLowerCase()))))) || (data.parent().child('partnerId').val() === auth.uid && !newData.parent().child('partnerId').exists() && !newData.parent().child('coupleId').exists() && !newData.parent().child('coupleCode').exists() && !newData.parent().child('pairEmail').exists()))"
+        }
+      }
+    },
+    "push_devices": {
+      "$uid": {
+        ".read": "auth != null && ($uid === auth.uid || root.child('users/' + $uid + '/partnerId').val() === auth.uid)",
+        "$device": {
+          ".write": "auth != null && ($uid === auth.uid || (!newData.exists() && root.child('users/' + $uid + '/partnerId').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['endpoint', 'p256dh', 'auth'])",
+          "endpoint": {
+            ".validate": "newData.isString() && newData.val().beginsWith('https://') && newData.val().length < 1500"
+          },
+          "p256dh": {
+            ".validate": "newData.isString() && newData.val().length < 200"
+          },
+          "auth": {
+            ".validate": "newData.isString() && newData.val().length < 100"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "invite_codes": {
+      "$code": {
+        ".read": "auth != null && !data.hasChild('email')",
+        ".write": "auth != null && (!data.exists() || data.child('id').val() === auth.uid) && (!newData.exists() || newData.child('id').val() === auth.uid)",
+        "id": {
+          ".validate": "newData.isString()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "email_lookup": {
+      "$key": {
+        ".read": "auth != null && !data.hasChild('email')",
+        ".write": "auth != null && auth.token.email != null && $key === auth.token.email.toLowerCase().replace('.', ',') && (!newData.exists() || newData.child('id').val() === auth.uid)",
+        "id": {
+          ".validate": "newData.isString()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "couples": {
+      "$id": {
+        ".read": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || root.child('users/' + auth.uid + '/coupleId').val() === $id)",
+        ".write": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || root.child('users/' + auth.uid + '/coupleId').val() === $id)"
+      }
+    },
+    "memoryItems": {
+      "$id": {
+        ".read": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || root.child('users/' + auth.uid + '/coupleId').val() === $id)",
+        ".write": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || root.child('users/' + auth.uid + '/coupleId').val() === $id)"
+      }
+    },
+    "cinema": {
+      "$id": {
+        ".read": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || root.child('users/' + auth.uid + '/coupleId').val() === $id)",
+        ".write": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || root.child('users/' + auth.uid + '/coupleId').val() === $id)"
+      }
+    },
+    "vinyl_shelf": {
+      "$id": {
+        ".read": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || root.child('users/' + auth.uid + '/coupleId').val() === $id)",
+        ".write": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || root.child('users/' + auth.uid + '/coupleId').val() === $id)"
+      }
+    },
+    "memories": {
+      "$id": {
+        ".read": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || root.child('users/' + auth.uid + '/coupleId').val() === $id)"
+      }
+    },
+    "live_events": {
+      "$id": {
+        ".read": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || (root.child('users/' + auth.uid + '/coupleId').isString() && $id.beginsWith('couple_' + root.child('users/' + auth.uid + '/coupleId').val())))",
+        ".write": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || (root.child('users/' + auth.uid + '/coupleId').isString() && $id.beginsWith('couple_' + root.child('users/' + auth.uid + '/coupleId').val())))"
+      }
+    },
+    "live_queue": {
+      "$id": {
+        ".read": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || (root.child('users/' + auth.uid + '/coupleId').isString() && $id.beginsWith('couple_' + root.child('users/' + auth.uid + '/coupleId').val())))",
+        ".write": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || (root.child('users/' + auth.uid + '/coupleId').isString() && $id.beginsWith('couple_' + root.child('users/' + auth.uid + '/coupleId').val())))"
+      }
+    },
+    "webrtc_signals": {
+      "$id": {
+        ".read": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || (root.child('users/' + auth.uid + '/coupleId').isString() && $id.beginsWith('couple_' + root.child('users/' + auth.uid + '/coupleId').val())))",
+        ".write": "auth != null && ($id.contains('_' + auth.uid + '_') || $id.endsWith('_' + auth.uid) || $id.beginsWith(auth.uid + '_') || (root.child('users/' + auth.uid + '/coupleId').isString() && $id.beginsWith('couple_' + root.child('users/' + auth.uid + '/coupleId').val())))"
+      }
+    },
+    "room_positions": {
+      "$id": {
+        ".read": "auth != null && ($id.contains('_' + auth.uid.toLowerCase() + '_') || $id.endsWith('_' + auth.uid.toLowerCase()) || $id.beginsWith(auth.uid.toLowerCase() + '_') || (root.child('users/' + auth.uid + '/coupleId').isString() && $id.endsWith('_' + root.child('users/' + auth.uid + '/coupleId').val())))",
+        ".write": "auth != null && ($id.contains('_' + auth.uid.toLowerCase() + '_') || $id.endsWith('_' + auth.uid.toLowerCase()) || $id.beginsWith(auth.uid.toLowerCase() + '_') || (root.child('users/' + auth.uid + '/coupleId').isString() && $id.endsWith('_' + root.child('users/' + auth.uid + '/coupleId').val())))"
+      }
+    },
+    "mini_games": {
+      "$id": {
+        ".read": "auth != null && ($id.contains('_' + auth.uid.toLowerCase() + '_') || $id.endsWith('_' + auth.uid.toLowerCase()) || $id.beginsWith(auth.uid.toLowerCase() + '_') || (root.child('users/' + auth.uid + '/coupleId').isString() && $id.endsWith('_' + root.child('users/' + auth.uid + '/coupleId').val())))",
+        ".write": "auth != null && ($id.contains('_' + auth.uid.toLowerCase() + '_') || $id.endsWith('_' + auth.uid.toLowerCase()) || $id.beginsWith(auth.uid.toLowerCase() + '_') || (root.child('users/' + auth.uid + '/coupleId').isString() && $id.endsWith('_' + root.child('users/' + auth.uid + '/coupleId').val())))"
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+/* Settings */
+.settings-tabs { display: flex; gap: var(--space-lg); margin-block-end: var(--space-lg); overflow-x: auto; scrollbar-width: none; border-block-end: 1px solid var(--color-rule); }
+.settings-tabs button { min-height: 44px; padding: 0; white-space: nowrap; font-size: var(--text-md); color: var(--color-ink-2); background: none; border: 0; border-block-end: 2px solid transparent; cursor: pointer; }
+.settings-tabs button[aria-current] { color: var(--color-ink); font-weight: 600; border-color: var(--color-accent); }
+.settings-tabs button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.settings-note { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); }
+.settings-warn { margin: 0; font-size: var(--text-sm); color: var(--color-danger); }
+.settings-more { padding-block-start: var(--space-md); border-block-start: 1px solid var(--color-rule); font-size: var(--text-sm); }
+.settings-more summary { cursor: pointer; min-height: 32px; font-weight: 600; }
+.settings-more p { margin: 0 0 var(--space-sm); color: var(--color-ink-2); line-height: 1.5; }
+.settings-more .btn-outline { margin-block-start: var(--space-sm); }
+.settings-dates { display: grid; gap: var(--space-lg); max-width: 520px; }
+.settings-dates p { margin: 0; color: var(--color-ink-2); }
+.settings-dates label { display: grid; gap: var(--space-2xs); }
+.settings-dates label > span { font-weight: 600; }
+.settings-dates input[type='date'] { min-height: 48px; padding: 0 var(--space-md); font-size: var(--text-md); color: var(--color-ink); background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius-control); }
+.settings-dates small { font-size: var(--text-sm); color: var(--color-ink-2); }
+.settings-dates .settings-check { display: flex; align-items: center; gap: var(--space-sm); min-height: 44px; cursor: pointer; }
+.settings-check input { width: 20px; height: 20px; accent-color: var(--color-accent); }
+.settings-dates .settings-check > span { font-weight: 400; }
+.settings-pair { display: grid; max-width: 620px; }
+.settings-pair section { display: grid; justify-items: start; gap: var(--space-sm); padding-block: var(--space-lg); border-block-start: 1px solid var(--color-rule); }
+.settings-pair section:first-child { padding-block-start: 0; border: 0; }
+.settings-pair section > * { max-width: 100%; }
+.settings-pair h2 { margin: 0; font-size: var(--text-lg); font-weight: 600; }
+.settings-pair p { margin: 0; color: var(--color-ink-2); line-height: 1.5; }
+.settings-pair .settings-warn { color: var(--color-danger); }
+.settings-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); width: 100%; }
+.settings-row input[type='text'], .settings-code { flex: 1 1 200px; min-width: 0; min-height: 44px; padding: 0 var(--space-md); display: flex; align-items: center; font-size: var(--text-md); color: var(--color-ink); background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius-control); }
+.settings-code { font-weight: 600; letter-spacing: 0.06em; }
+.settings-pair .btn-outline, .settings-pair .btn-primary { min-height: 44px; }
+.settings-partner { display: flex; align-items: center; gap: var(--space-md); width: 100%; }
+.settings-partner p { display: grid; flex: 1; min-width: 0; }
+.settings-partner strong { color: var(--color-ink); }
+.settings-volume input[type='range'] { flex: 1 1 180px; min-height: 44px; accent-color: var(--color-accent); }
+.settings-volume span { min-width: 3em; font-variant-numeric: tabular-nums; }
+.theme-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--space-sm); }
+.theme-list button { display: flex; align-items: center; gap: var(--space-md); min-height: 72px; padding: var(--space-sm) var(--space-md); text-align: start; color: var(--color-ink); background: var(--color-surface); border: 2px solid var(--color-rule); border-radius: var(--radius-control); cursor: pointer; }
+.theme-list button[aria-pressed='true'] { border-color: var(--color-accent); }
+.theme-list strong { flex: 1; font-weight: 600; }
+.theme-swatch { display: flex; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 6px; }
+.theme-swatch i { width: 16px; height: 40px; }
+.text-btn { padding: 0; font: inherit; color: var(--color-accent); text-decoration: underline; background: none; border: 0; cursor: pointer; }

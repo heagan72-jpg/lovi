@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Abstract Cube Isometric Loader Styles
+   ========================================================================== */
+
+@keyframes dot-idle {
+  0%,
+  100% {
+    opacity: 0.08;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.22;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes dot-active {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes dot-orbit {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  60% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+}
+
+.atom-loader.dot-loader {
+  display: inline-grid;
+  grid-template-columns: repeat(var(--cols, 5), var(--dot-size, 5px));
+  grid-template-rows: repeat(var(--rows, 5), var(--dot-size, 5px));
+  gap: var(--gap, 4px);
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  line-height: 0;
+}
+
+.atom-loader.dot-loader > span {
+  display: block;
+  width: var(--dot-size, 5px);
+  height: var(--dot-size, 5px);
+  border-radius: 9999px;
+  background-color: var(--dot-color, currentColor);
+  background-image: var(--dot-bg, none);
+  opacity: var(--idle-opacity, 0.08);
+  transform: scale(0.75);
+  animation: dot-idle var(--speed, 1.2s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+  box-sizing: border-box;
+}
+
+.atom-loader.dot-loader > span.active {
+  opacity: 1;
+  background-color: var(--dot-color, currentColor);
+  animation: dot-active var(--speed, 1.2s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.atom-loader.dot-loader[data-motion="orbit"] > span.active {
+  animation: dot-orbit var(--speed, 1.2s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.atom-loader.dot-loader.has-bloom > span.active {
+  box-shadow: 0 0 6px var(--dot-color, currentColor), 0 0 12px var(--dot-color, currentColor);
+  filter: drop-shadow(0 0 4px var(--dot-color, currentColor));
+}

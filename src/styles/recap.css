@@ -1,0 +1,62 @@
+/* The year, told one page at a time. Each page has its own colour, like turning the leaves of an album */
+.recap { --page: #A8432F; --on: #FFF6E9; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; color: var(--on); background: var(--page); transition: background-color var(--dur-long) var(--ease-out); }
+.recap[open] { display: grid; grid-template-rows: auto 1fr auto; }
+.recap.is-photos { --page: #2F5672; }
+.recap.is-days { --page: #F3E6CF; --on: #33291F; }
+.recap.is-letters { --page: #6B4163; }
+.recap.is-songs { --page: #2A2B38; }
+.recap.is-games { --page: #3E7350; }
+.recap.is-end { --page: #EADBC3; --on: #33291F; }
+.recap-top, .recap-nav { display: flex; align-items: center; justify-content: space-between; width: min(100%, 760px); margin-inline: auto; padding: var(--space-sm) var(--space-md); font-size: var(--text-sm); }
+.recap-nav { padding-block-end: max(var(--space-md), env(safe-area-inset-bottom)); }
+.recap button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2xs); min-width: 48px; min-height: 48px; padding: 0 var(--space-md); font: inherit; font-weight: 600; color: var(--on); background: none; border: 2px solid transparent; border-radius: var(--radius-control); cursor: pointer; }
+.recap-top button, .recap-nav button:first-child { padding: 0; }
+.recap .is-next, .recap-actions button { border-color: var(--on); }
+.recap .is-next:hover, .recap-actions button:hover:not(:disabled) { color: var(--page); background: var(--on); }
+.recap button:disabled { opacity: 0.4; cursor: default; }
+.recap button:focus-visible { outline: 3px solid var(--on); outline-offset: 3px; }
+.recap-page { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: var(--space-sm); min-height: 0; padding: var(--space-xs) var(--space-md); overflow-y: auto; text-align: center; }
+.recap-page h2 { max-width: 18ch; margin: var(--space-md) 0 0; font-family: var(--font-serif, Georgia, serif); font-weight: 500; font-size: clamp(1.9rem, 8vw, 3.4rem); line-height: 1.1; color: inherit; text-wrap: balance; }
+.recap-page p { max-width: 38ch; margin: 0; font-size: var(--text-lg); line-height: 1.45; color: inherit; text-wrap: balance; }
+
+@keyframes recap-lay { from { opacity: 0; transform: translateY(40px) rotate(0deg); } }
+@keyframes recap-in { from { opacity: 0; } }
+.recap-page > :is(h2, p) { animation: recap-in 0.5s 0.25s both; }
+
+.recap-prints { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 2vw, 18px); width: min(100%, 620px, 76dvh); }
+.recap-prints:is(.is-4) { grid-template-columns: repeat(2, 1fr); width: min(100%, 430px, 52dvh); }
+.recap-prints figure { min-width: 0; margin: 0; padding: 6px 6px 0; background: #FFFDF7; color: #4A4039; box-shadow: 0 6px 16px rgb(0 0 0 / 0.28); transform: rotate(var(--tilt)); animation: recap-lay 0.6s calc(var(--i) * 0.09s) var(--ease-out) both; }
+.recap-prints img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.recap-prints figcaption { padding-block: 5px; overflow: hidden; font-size: clamp(0.68rem, 2.6vw, 0.85rem); white-space: nowrap; text-overflow: ellipsis; }
+.recap-prints.is-fan { display: flex; justify-content: center; gap: 0; width: min(100%, 560px); }
+.recap-prints.is-fan figure { flex: 0 1 min(46%, 32dvh); margin-inline: -4%; }
+.recap-prints.is-fan.is-1 figure { flex-basis: min(76%, 44dvh); }
+.recap-prints.is-fan figure:nth-child(2) { z-index: 1; margin-block-start: -12px; }
+
+.recap-pair { display: flex; align-items: end; justify-content: center; gap: var(--space-xl); }
+.recap-pair > span { display: grid; justify-items: center; gap: var(--space-xs); opacity: 0.8; }
+.recap-pair .is-ahead { opacity: 1; transform: scale(1.14); }
+.recap-pair strong { font-family: var(--font-serif, Georgia, serif); font-size: 2.6rem; font-weight: 500; line-height: 1; }
+
+.recap-year { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 2.4vw, 22px); width: min(100%, 560px, 58dvh); text-align: start; }
+@media (min-width: 700px) { .recap-year { grid-template-columns: repeat(6, 1fr); width: min(100%, 720px); } }
+.recap-year span { font-size: 0.8rem; font-weight: 600; }
+.recap-year .is-fullest span { color: #A8432F; }
+.recap-year > div > div { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-block-start: 4px; }
+.recap-year i { aspect-ratio: 1; border-radius: 2px; background: #E0CFB2; }
+.recap-year i.is-on { background: #D98B6C; }
+.recap-year i.is-full { background: #A8432F; }
+
+.recap-mail { display: flex; justify-content: center; padding-block: var(--space-md); }
+.recap-mail span { position: relative; width: min(38vw, 210px); aspect-ratio: 3 / 2; margin-inline: max(-15vw, -84px); border: 1px solid #D8C9AE; border-radius: 5px; box-shadow: 0 6px 14px rgb(0 0 0 / 0.25); transform: translateY(calc((var(--i) - 2) * 6px)) rotate(var(--tilt)); animation: recap-lay 0.6s calc(var(--i) * 0.1s) var(--ease-out) both;
+  background: linear-gradient(to bottom left, transparent 49.5%, #D8C9AE 49.7% 50.3%, transparent 50.5%) 0 0 / 50.1% 62% no-repeat, linear-gradient(to bottom right, transparent 49.5%, #D8C9AE 49.7% 50.3%, transparent 50.5%) 100% 0 / 50.1% 62% no-repeat, #F6EBD6; }
+.recap-mail span::after { content: ''; position: absolute; top: 60%; left: 50%; width: 15%; aspect-ratio: 1; border-radius: 50%; background: #A8432F; transform: translate(-50%, -50%); }
+
+.recap-covers { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); width: min(100%, 460px, 56dvh); }
+.recap-covers img { width: calc((100% - 2 * var(--space-xs)) / 3); aspect-ratio: 1; object-fit: cover; border-radius: 4px; animation: recap-lay 0.5s calc(var(--i) * 0.08s) var(--ease-out) both; }
+.recap-covers img:first-child:nth-last-child(-n + 5) { width: 64%; }
+
+.recap-poster { width: auto; max-width: 100%; height: min(58dvh, 620px); min-height: 220px; object-fit: contain; filter: drop-shadow(0 10px 20px rgb(0 0 0 / 0.25)); }
+.recap-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); padding-block-start: var(--space-sm); }
+/* Animations off: everything is simply there */
+@media (prefers-reduced-motion: reduce) { .recap .recap-page * { animation: none !important; } }
